@@ -77,6 +77,17 @@ class Storage:
         )
 
         return [dict(row) for row in cursor.fetchall()]
+    def mark_completed(self, item_id):
+        self.connection.execute(
+            """
+            UPDATE action_items
+            SET status = ?
+            WHERE id = ?
+            """,
+            ("completed", item_id)
+        )
+
+        self.connection.commit()
 
     def close(self):
         self.connection.close()
