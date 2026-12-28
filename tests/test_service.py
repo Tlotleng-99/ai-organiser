@@ -118,3 +118,43 @@ def test_process_note_handles_empty_note(mock_dependencies):
 
     storage.save_note.assert_not_called()
     storage.save_action_item.assert_not_called()
+def test_get_all_items(mock_dependencies):
+    llm, storage = mock_dependencies
+
+    storage.get_all_items.return_value = [
+        {"id": 1, "task": "Study Java", "status": "open"},
+        {"id": 2, "task": "Build Python project", "status": "completed"}
+    ]
+
+    service = OrganiserService(llm, storage)
+
+    result = service.get_all_items()
+
+    storage.get_all_items.assert_called_once()
+    assert len(result) == 2
+
+
+def test_get_items_by_status(mock_dependencies):
+    llm, storage = mock_dependencies
+
+    storage.get_items_by_status.return_value = [
+        {"id": 1, "task": "Study Java", "status": "open"}
+    ]
+
+    service = OrganiserService(llm, storage)
+
+    result = service.get_items_by_status("open")
+
+    storage.get_items_by_status.assert_called_once_with("open")
+    assert len(result) == 1
+    assert result[0]["status"] == "open"
+
+
+def test_complete_item(mock_dependencies):
+    llm, storage = mock_dependencies
+
+    service = OrganiserService(llm, storage)
+
+    service.complete_item(1)
+
+    storage.mark_completed.assert_called_once_with(1)

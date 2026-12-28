@@ -34,3 +34,13 @@ class OrganiserService:
             "category": analysis["category"],
             "action_items": analysis["action_items"]
         }
+    def get_all_items(self):
+        return self.storage.get_all_items()
+
+
+    def get_items_by_status(self, status):
+        return self.storage.get_items_by_status(status)
+
+
+    def complete_item(self, item_id):
+        return self.storage.mark_completed(item_id)
