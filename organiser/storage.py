@@ -58,6 +58,16 @@ class Storage:
 
         self.connection.commit()
         return cursor.lastrowid
+    def get_all_items(self):
+        cursor = self.connection.execute(
+            """
+            SELECT * FROM action_items
+            """
+        )
+
+        items = cursor.fetchall()
+
+        return [dict(item) for item in items]
 
     def close(self):
         self.connection.close()
