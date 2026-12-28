@@ -1,0 +1,6 @@
+Study plan for the semester
+- Finish chapter 4 reading
+- Practice SQL joins every day
+- Prepare for the Java quiz (date not announced yet)
+- Ask the lecturer about the project topic
+- Revise networking basics before the exam

@@ -1,24 +1,22 @@
-from organiser.prompts import (
-    SYSTEM_PROMPT,
-    RESPONSE_FORMAT,
-    build_prompt
-)
+from datetime import date
+
+from organiser.prompts import SYSTEM_PROMPT, RESPONSE_FORMAT, build_user_prompt
 
 
 def test_prompt_includes_notes():
     notes = "John must finish the website."
-    prompt = build_prompt(notes)
-
-    assert notes in prompt
+    assert notes in build_user_prompt(notes, date(2027, 1, 4))
 
 
-def test_prompt_includes_system_instructions():
-    prompt = build_prompt("Prepare the presentation.")
-
-    assert SYSTEM_PROMPT in prompt
+def test_prompt_includes_todays_date_and_weekday():
+    prompt = build_user_prompt("Anything", date(2027, 1, 4))
+    assert "2027-01-04" in prompt
+    assert "Monday" in prompt
 
 
 def test_prompt_includes_response_format():
-    prompt = build_prompt("Prepare the presentation.")
+    assert RESPONSE_FORMAT in build_user_prompt("Anything", date(2027, 1, 4))
 
-    assert RESPONSE_FORMAT in prompt
+
+def test_system_prompt_forbids_inventing_information():
+    assert "Never invent information" in SYSTEM_PROMPT

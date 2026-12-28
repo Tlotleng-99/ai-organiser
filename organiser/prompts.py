@@ -1,48 +1,53 @@
-#rules below are actually tell my ai what its expected to give me
-SYSTEM_PROMPT = """
-You are an AI assistant that organises messy notes.
+# These rules tell the AI exactly what it must return.
+from datetime import date
 
-Your responsibilities are:
-- Summarise the notes.
-- Categorise the notes.
-- Extract actionable tasks.
-- Identify task owners when provided.
-- Identify due dates when provided.
-- Assign a priority to each task.
+CATEGORIES = ["Work", "Study", "Personal", "Project", "Other"]
+
+SYSTEM_PROMPT = f"""
+You are an assistant that turns messy notes into a short summary and a list of action items.
+
+What to do:
+- Write a short summary of the notes (one to three sentences).
+- Choose one category from this list: {", ".join(CATEGORIES)}.
+- Extract every action item, meaning something a person still needs to do.
+- For each action item give the task, owner, due date, priority and status.
 
 Rules:
-- Do not invent information.
-- Use null when an owner is not provided.
-- Use null when a due date is not provided.
-- Priority must be low, medium or high.
-- Default task status must be open.
-- Return only valid JSON.
+- Never invent information. Only use what the notes say.
+- owner: the person responsible, or null if the notes do not say who.
+- due_date: a date in YYYY-MM-DD format, or null if the notes give no date.
+- If a date is relative (for example "tomorrow" or "next Friday"), work it out from
+  today's date, which is given in the user message.
+- priority: "high", "medium" or "low". Use high only for urgent or clearly important
+  tasks, and medium when unsure.
+- status: always "open".
+- Do not turn general discussion, or things that are already done, into action items.
+- Return only a JSON object. No markdown and no extra text.
 """
-#im using json to ally my ai to understnad and process ai responses
 
+# Shape of the reply. These values are only an example of the format.
 RESPONSE_FORMAT = """
 {
-    "summary": "Project planning meeting",
+    "summary": "A short example summary.",
     "category": "Work",
     "action_items": [
         {
-            "task": "Complete the website",
-            "owner": "John",
+            "task": "Example task",
+            "owner": null,
             "due_date": null,
-            "priority": "high",
+            "priority": "medium",
             "status": "open"
         }
     ]
 }
 """
-#here im actually combining my prompts together
-def build_prompt(notes: str) -> str:
-    return f"""
-    {SYSTEM_PROMPT}
 
-    Expected response format:
-    {RESPONSE_FORMAT}
 
-    Notes to analyse:
-    {notes}
-    """
+# The user message: today's date, the format, then the notes.
+def build_user_prompt(notes: str, today: date) -> str:
+    return (
+        f"Today is {today.isoformat()} ({today.strftime('%A')}).\n\n"
+        "Return JSON in this format. The values are only an example, so do not copy them:\n"
+        f"{RESPONSE_FORMAT}\n"
+        f"Notes to analyse:\n{notes}"
+    )
