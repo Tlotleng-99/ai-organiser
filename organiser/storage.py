@@ -66,8 +66,17 @@ class Storage:
         )
 
         items = cursor.fetchall()
-
         return [dict(item) for item in items]
+
+    def get_items_by_status(self, status):
+        cursor = self.connection.cursor()
+
+        cursor.execute(
+            "SELECT * FROM action_items WHERE status = ?",
+            (status,)
+        )
+
+        return [dict(row) for row in cursor.fetchall()]
 
     def close(self):
         self.connection.close()

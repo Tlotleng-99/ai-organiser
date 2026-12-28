@@ -33,3 +33,44 @@ def test_save_action_item(storage):
     )
 
     assert item_id is not None
+
+def test_get_all_items(storage):
+    note_id = storage.save_note("Study plan", "Study")
+
+    storage.save_action_item(
+        note_id, "Study Java", None, None, "medium", "open"
+    )
+
+    items = storage.get_all_items()
+
+    assert len(items) == 1
+    assert items[0]["task"] == "Study Java"
+def test_get_items_by_status(storage):
+    note_id = storage.save_note(
+        summary="Study plan",
+        category="Study"
+    )
+
+    storage.save_action_item(
+        note_id=note_id,
+        task="Study Java",
+        owner=None,
+        due_date=None,
+        priority="medium",
+        status="open"
+    )
+
+    storage.save_action_item(
+        note_id=note_id,
+        task="Write tests",
+        owner=None,
+        due_date=None,
+        priority="low",
+        status="completed"
+    )
+
+    items = storage.get_items_by_status("open")
+
+    assert len(items) == 1
+    assert items[0]["task"] == "Study Java"
+    assert items[0]["status"] == "open"
