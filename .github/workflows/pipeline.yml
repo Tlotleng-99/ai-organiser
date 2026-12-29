@@ -3,9 +3,9 @@ name: Ai Organizer
 on: push
 
 jobs:
+
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Get code
         uses: actions/checkout@v4
@@ -13,13 +13,29 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15.3"
 
       - name: Check Python syntax
         run: python -m compileall .
         
 
-    
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.15.3"
+
+      - name: Install Ruff
+        run: pip install ruff .
+      
+      - name: Check code quality
+        run: Ruff check .
+      
   test:
     needs: build
     runs-on: ubuntu-latest
