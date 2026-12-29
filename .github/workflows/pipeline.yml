@@ -34,7 +34,7 @@ jobs:
         run: pip install ruff 
       
       - name: Check code quality
-        run: Ruff check 
+        run: ruff check 
       
   test:
     needs: build
