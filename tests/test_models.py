@@ -1,12 +1,8 @@
 import pytest
 from pydantic import ValidationError
 
-from organiser.models import (
-    ActionItem,
-    NoteAnalysis,
-    Priority,
-    TaskStatus
-)
+from organiser.models import ActionItem, NoteAnalysis, Priority, TaskStatus
+
 
 #checking if valid item can be created
 def test_create_action_item():

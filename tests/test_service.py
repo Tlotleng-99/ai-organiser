@@ -1,5 +1,6 @@
 
 from unittest.mock import Mock
+
 import pytest
 
 from organiser.service import OrganiserService

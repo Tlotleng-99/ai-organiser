@@ -1,6 +1,5 @@
 import os
 from datetime import date
-from typing import Optional
 
 from dotenv import load_dotenv
 from groq import Groq
@@ -24,8 +23,8 @@ def _default_client():
     return Groq(api_key=api_key), model
 
 
-def analyse_note(text: str, today: Optional[date] = None,
-                 client=None, model: Optional[str] = None) -> NoteAnalysis:
+def analyse_note(text: str, today: date | None = None,
+                 client=None, model: str | None = None) -> NoteAnalysis:
     if not text.strip():
         raise LlmError("The note is empty, so there is nothing to analyse.")
 

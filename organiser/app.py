@@ -1,5 +1,5 @@
-from organiser.storage import Storage
 from organiser.service import OrganiserService
+from organiser.storage import Storage
 
 
 def create_service(llm, db_path="organiser.db"):

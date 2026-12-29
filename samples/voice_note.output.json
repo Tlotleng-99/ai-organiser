@@ -1,0 +1,34 @@
+{
+  "summary": "The notes outline personal errands: calling the bank tomorrow, buying a gift for sister’s birthday on Saturday, renewing library books due on the 12th, and starting an assignment with no set date.",
+  "category": "Personal",
+  "action_items": [
+    {
+      "task": "Call the bank about my card",
+      "owner": null,
+      "due_date": "2026-12-29",
+      "priority": "high",
+      "status": "open"
+    },
+    {
+      "task": "Get a gift for sister's birthday",
+      "owner": null,
+      "due_date": "2026-12-30",
+      "priority": "medium",
+      "status": "open"
+    },
+    {
+      "task": "Renew library books",
+      "owner": null,
+      "due_date": "2026-12-12",
+      "priority": "high",
+      "status": "open"
+    },
+    {
+      "task": "Start the assignment",
+      "owner": null,
+      "due_date": null,
+      "priority": "medium",
+      "status": "open"
+    }
+  ]
+}

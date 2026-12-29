@@ -1,4 +1,5 @@
 import pytest
+
 from organiser.storage import Storage
 
 

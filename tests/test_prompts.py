@@ -1,6 +1,6 @@
 from datetime import date
 
-from organiser.prompts import SYSTEM_PROMPT, RESPONSE_FORMAT, build_user_prompt
+from organiser.prompts import RESPONSE_FORMAT, SYSTEM_PROMPT, build_user_prompt
 
 
 def test_prompt_includes_notes():

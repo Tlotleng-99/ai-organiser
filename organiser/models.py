@@ -1,7 +1,9 @@
 #the data model will define how my information will be structured
 from datetime import date
 from enum import Enum
-from pydantic import BaseModel, Field,field_validator
+
+from pydantic import BaseModel, Field, field_validator
+
 
 #here im organising my work according to their importance
 class Priority(str, Enum):

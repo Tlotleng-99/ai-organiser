@@ -1,6 +1,9 @@
 from types import SimpleNamespace
+
 import pytest
-from organiser.llm import analyse_note, LlmError
+
+from organiser.llm import LlmError, analyse_note
+
 
 def fake_client(*replies):
     answers = iter(replies)
