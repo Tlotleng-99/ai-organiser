@@ -1,133 +1,176 @@
-# ai-organiser
-# AI Organiser
+# AI Project Organiser 
 
-An AI-powered tool that turns messy notes into a short summary and a list of action items, then keeps those items in one place so I can see what is due, what is done and what matters most. It can also sort uploaded notes files into categories.
+An AI-powered project organiser that transforms unstructured notes into meaningful summaries and actionable tasks.
 
-Built for The Innoverse Junior Developer application.
+The application uses artificial intelligence to analyse notes, identify important information, categorise content and extract action items. Extracted tasks are stored in a database so they can be managed and tracked.
 
-> **Status:** [TODO: say honestly what works today and what does not yet]
+##  Project Objectives
 
-## What it does
+- Convert unstructured notes into organised information.
+- Generate concise AI-powered summaries.
+- Automatically categorise notes.
+- Extract actionable tasks from notes.
+- Identify task priorities, owners and due dates when provided.
+- Store notes and action items in an SQLite database.
+- Track task progress and completion.
 
-- **Makes sense of notes.** Paste meeting notes, a voice-note transcript or any messy text. It returns a short summary and action items, with an owner and a due date only when the text gives them.
-- **Keeps me organised.** Every action item is stored in one place across all notes, with a status (open or done), a priority and a link back to the note it came from.
-- **My own idea:** [TODO: describe the one creative feature you chose, for example grouping by project, a "today" view, or sorting uploaded files into categories, and why you would use it yourself]
+## Technologies Used
 
-[TODO: add one or two screenshots in a `docs/` folder and link them here]
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Groq API | AI-powered note analysis |
+| Pydantic | Data validation |
+| SQLite | Database storage |
+| Streamlit | Dashboard interface |
+| Pytest | Automated testing |
+| Git & GitHub | Version control |
+| GitHub Actions | CI/CD automation |
 
-## How to run it
+##  Project Structure
 
-Requirements: Python 3.10 or newer.
+```text
+ai-organiser/
+│
+├── organiser/
+│   ├── __init__.py
+│   ├── app.py
+│   ├── llm.py
+│   ├── models.py
+│   ├── prompts.py
+│   ├── service.py
+│   └── storage.py
+│
+├── tests/
+│   ├── test_app.py
+│   ├── test_llm.py
+│   ├── test_models.py
+│   ├── test_prompts.py
+│   ├── test_service.py
+│   └── test_storage.py
+│
+├── samples/
+│
+├── dashboard.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Tlotleng-99/ai-organiser.git
-cd ai-organiser
-
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-cp .env.example .env             # then open .env and add your own key
-streamlit run app.py
 ```
 
-Open the address that Streamlit prints (usually http://localhost:8501).
-
-### Settings
-
-| Variable | What it is |
-|---|---|
-| `AI_API_KEY` | Your API key for the AI provider. Never commit this. |
-| `AI_MODEL` | The model name to use. [TODO: say which one you tested with] |
-
-The `.env` file is ignored by Git. Only `.env.example` is in the repository.
-
-### Run the tests
+### 2. Navigate into the project
 
 ```bash
-pytest
+cd ai-organiser
 ```
 
-The tests use a fake AI response, so they run without an internet connection or an API key.
+### 3. Create a virtual environment
 
-## Try it with the sample notes
-
-The `samples/` folder has three different sets of notes to test with:
-
-| File | What it tests |
-|---|---|
-| `meeting_notes.txt` | [TODO: for example, clear owners and dates] |
-| `voice_note.txt` | [TODO: for example, rambling text with relative dates like "next Friday"] |
-| `study_plan.txt` | [TODO: for example, tasks with no clear owner or date] |
-
-[TODO: add the output you got for each sample, or link to a saved output file]
-
-## How it works
-
-```
-notes (text or uploaded file)
-        |
-        v
-  service.py  -- adds today's date, calls --> llm.py --> AI model
-        |                                         |
-        |  <-- JSON reply, validated by models.py <-
-        v
-  storage.py (SQLite)  -->  app.py (Streamlit screens)
+```powershell
+python -m venv .venv
 ```
 
-- `organiser/models.py` defines what a valid result looks like (Pydantic).
-- `organiser/prompts.py` holds the prompt.
-- `organiser/llm.py` is the only file that talks to the AI, so changing provider means changing one file.
-- `organiser/storage.py` saves and queries notes and action items in SQLite.
-- `organiser/service.py` ties these together.
+### 4. Activate the virtual environment
 
-## Decisions I made and why
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-[TODO: write 4 to 6 short decisions in your own words. Ideas to cover:]
+### 5. Install dependencies
 
-- **Why Python and Streamlit:** [TODO]
-- **Why SQLite:** [TODO]
-- **Why the AI must return JSON that I validate:** [TODO]
-- **Why missing owners and dates stay empty instead of being guessed:** [TODO]
-- **Why I pass today's date to the model:** [TODO]
-- **Why I chose my creative feature:** [TODO]
+```bash
+python -m pip install -r requirements.txt
+```
 
-## Hard cases I handled
+## Environment Configuration
 
-| Case | What the tool does |
-|---|---|
-| No owner in the notes | [TODO] |
-| No due date in the notes | [TODO] |
-| Relative dates such as "next Friday" | [TODO] |
-| The AI returns invalid JSON | [TODO, for example retry once, then show a clear error] |
-| Empty or unreadable input | [TODO] |
+Create a `.env` file in the project root directory.
 
-## How I used AI to build it
+Add your Groq API configuration:
 
-[TODO: be specific and honest. Which AI tools did you use, for what (planning, writing the prompt, writing code, writing tests, debugging), and how did you check what they produced?]
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=your_groq_model
+```
 
-## One place the AI got it wrong
+Replace the placeholders with your actual Groq API key and supported model name.
 
-**What happened:** [TODO: describe a real example, such as an invented date, a wrong owner, invalid JSON or a bug in generated code]
+**Important:** Never upload your `.env` file or API key to GitHub.
 
-**How I noticed:** [TODO]
+## Running the Application
 
-**What I did about it:** [TODO]
+Start the Streamlit dashboard using:
 
-## Known limitations
+```bash
+streamlit run dashboard.py
+```
 
-[TODO: list what does not work yet or only works sometimes. Being honest here is a strength.]
+The application will open in your browser.
 
-## What I would improve with more time
+You can also access it at:
 
-[TODO: for example, better duplicate detection, reminders, sign-in for multiple users, deployment, support for more file types]
+```text
+http://localhost:8501
+```
 
-## Privacy
+## Running Tests
 
-Notes and uploaded files are sent to the AI provider to be analysed. Do not use documents that contain sensitive personal information. The sample notes in this repository are made up.
+The project uses Pytest for automated testing.
 
-## Author
+Run the complete test suite:
 
-Kuseni Tlotleng
-GitHub: https://github.com/Tlotleng-99
+```bash
+python -m pytest -v
+```
+
+Run individual test files:
+
+```bash
+python -m pytest tests/test_llm.py -v
+python -m pytest tests/test_models.py -v
+python -m pytest tests/test_prompts.py -v
+python -m pytest tests/test_service.py -v
+python -m pytest tests/test_storage.py -v
+```
+
+Run a specific test:
+
+```bash
+python -m pytest tests/test_storage.py::test_save_note -v
+```
+
+##Development Workflow
+
+The project follows an incremental development approach:
+
+1. Write tests before implementing new functionality.
+2. Implement the required functionality.
+3. Run automated tests using Pytest.
+4. Fix errors and improve the implementation.
+5. Commit changes using Git.
+6. Push changes to GitHub.
+7. Use GitHub Actions to automate code checks and testing.
+
+#Project Status
+
+The backend includes AI integration, data validation, service logic and SQLite storage.
+
+The Streamlit dashboard is currently being developed to provide an interface for analysing notes, viewing summaries and managing action items.
+
+**Kuseni Tlotleng**
+
+Software Engineering Student | Aspiring Software & Cloud Developer
+
+GitHub: [Tlotleng-99](https://github.com/Tlotleng-99)
 LinkedIn: https://www.linkedin.com/in/kuseni-tlotleng-950080318
+---
+
+*Built as a practical software engineering project to explore artificial intelligence, application development, database management and automated testing.*
