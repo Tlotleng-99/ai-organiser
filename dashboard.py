@@ -1,6 +1,7 @@
 import streamlit as st
 from organiser.storage import Storage
 from organiser.service import OrganiserService
+from organiser import llm
 
 st.set_page_config(
     page_title="AI Organiser",
@@ -11,7 +12,7 @@ st.set_page_config(
 storage = Storage("organiser.db")
 
 service = OrganiserService(
-    llm=None,
+    llm=llm,
     storage=storage
 )
 
@@ -57,3 +58,20 @@ if page == "Dashboard":
 
     with col3:
         st.metric("Completed Tasks", completed_tasks)
+
+
+if page == "Analyse Notes":
+    st.header("Analyse Notes")
+
+    st.write(
+        "Enter your unstructured notes to generate "
+        "a summary and extract action items."
+    )
+
+    notes = st.text_area(
+        "Enter your notes",
+        height=250,
+        placeholder="Paste your meeting notes here..."
+    )
+
+    analyse_button = st.button("Analyse Notes")
