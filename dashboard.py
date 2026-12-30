@@ -35,13 +35,25 @@ page = st.sidebar.radio(
 if page == "Dashboard":
     st.header("Dashboard Overview")
 
+    items = service.get_all_items()
+
+    total_tasks = len(items)
+
+    open_tasks = len(
+        service.get_items_by_status("open")
+    )
+
+    completed_tasks = len(
+        service.get_items_by_status("completed")
+    )
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.metric("Total Tasks", 0)
+        st.metric("Total Tasks", total_tasks)
 
     with col2:
-        st.metric("Open Tasks", 0)
+        st.metric("Open Tasks", open_tasks)
 
     with col3:
-        st.metric("Completed Tasks", 0)
+        st.metric("Completed Tasks", completed_tasks)
