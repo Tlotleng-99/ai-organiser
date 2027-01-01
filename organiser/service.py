@@ -1,3 +1,5 @@
+from organiser.models import NoteAnalysis
+
 class OrganiserService:
     def __init__(self, llm, storage):
         self.llm = llm
@@ -10,6 +12,7 @@ class OrganiserService:
             raise ValueError("Note cannot be empty")
 
         analysis = self.llm.analyse_note(note)
+        analysis = NoteAnalysis.model_validate(analysis).model_dump(mode="json")
 
         note_id = self.storage.save_note(
             analysis["summary"],
