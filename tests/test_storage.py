@@ -98,3 +98,13 @@ def test_mark_item_completed(storage):
 
     assert len(items) == 1
     assert items[0]["status"] == "done"
+
+def test_get_all_notes(storage):
+    storage.save_note("Team meeting", "Work")
+    storage.save_note("Study Python", "Education")
+
+    notes = storage.get_all_notes()
+
+    assert len(notes) == 2
+    assert notes[0]["summary"] == "Study Python"
+    assert notes[1]["summary"] == "Team meeting"

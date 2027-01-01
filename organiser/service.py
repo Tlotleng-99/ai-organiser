@@ -47,3 +47,6 @@ class OrganiserService:
 
     def complete_item(self, item_id):
         return self.storage.mark_completed(item_id)
+    
+    def get_all_notes(self):
+        return self.storage.get_all_notes()
