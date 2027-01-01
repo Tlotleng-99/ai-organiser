@@ -75,3 +75,37 @@ if page == "Analyse Notes":
     )
 
     analyse_button = st.button("Analyse Notes")
+    if analyse_button:
+        if not notes.strip():
+            st.warning("Please enter some notes first.")
+
+        else:
+            try:
+                with st.spinner("Analysing your notes..."):
+                    result = service.process_note(notes)
+
+                st.success("Notes analysed and saved successfully!")
+
+                st.subheader("Summary")
+                st.write(result["summary"])
+
+                st.subheader("Category")
+                st.write(result["category"])
+
+                st.subheader("Action Items")
+
+                for item in result["action_items"]:
+                    st.write(item["task"])
+
+            except Exception as e:
+                st.error(f"Something went wrong: {e}")
+if page == "Action Items":
+    st.header("Action Items")
+
+    items = service.get_all_items()
+
+    if not items:
+        st.info("No action items found.")
+
+    else:
+        st.dataframe(items, use_container_width=True)
