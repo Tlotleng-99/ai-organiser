@@ -87,11 +87,14 @@ def test_filter_items_by_status(storage):
 
 def test_mark_item_completed(storage):
     note_id = storage.save_note("Study plan", "Study")
+
     item_id = storage.save_action_item(
         note_id, "Study Java", None, None, "medium", "open"
     )
 
     storage.mark_completed(item_id)
-    items = storage.get_items_by_status("completed")
+
+    items = storage.get_items_by_status("done")
+
     assert len(items) == 1
-    assert items[0]["status"] == "completed"
+    assert items[0]["status"] == "done"

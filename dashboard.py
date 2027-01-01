@@ -45,7 +45,8 @@ if page == "Dashboard":
     )
 
     completed_tasks = len(
-        service.get_items_by_status("completed")
+    service.get_items_by_status("done")
+
     )
 
     col1, col2, col3 = st.columns(3)

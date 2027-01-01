@@ -84,7 +84,7 @@ class Storage:
             SET status = ?
             WHERE id = ?
             """,
-            ("completed", item_id)
+            ("done", item_id)
         )
 
         self.connection.commit()
