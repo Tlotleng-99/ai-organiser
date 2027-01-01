@@ -102,10 +102,22 @@ if page == "Analyse Notes":
 if page == "Action Items":
     st.header("Action Items")
 
-    items = service.get_all_items()
+    status_filter = st.selectbox(
+        "Filter by status",
+        ["All", "Open", "Done"]
+    )
+
+    if status_filter == "All":
+        items = service.get_all_items()
+
+    elif status_filter == "Open":
+        items = service.get_items_by_status("open")
+
+    else:
+        items = service.get_items_by_status("done")
 
     if not items:
         st.info("No action items found.")
 
     else:
-        st.dataframe(items, use_container_width=True)
+        st.dataframe(items, width="stretch")
