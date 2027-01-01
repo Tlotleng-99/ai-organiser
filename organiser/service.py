@@ -1,5 +1,6 @@
 from organiser.models import NoteAnalysis
 
+
 class OrganiserService:
     def __init__(self, llm, storage):
         self.llm = llm

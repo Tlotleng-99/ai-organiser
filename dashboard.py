@@ -1,8 +1,8 @@
 import streamlit as st
-from organiser.storage import Storage
-from organiser.service import OrganiserService
-from organiser import llm
 
+from organiser import llm
+from organiser.service import OrganiserService
+from organiser.storage import Storage
 st.set_page_config(
     page_title="AI Organiser",
   
@@ -98,8 +98,9 @@ if page == "Analyse Notes":
                 for item in result["action_items"]:
                     st.write(item["task"])
 
-            except Exception as e:
-                st.error(f"Something went wrong: {e}")
+            except (ValueError, RuntimeError) as e:
+                
+                    st.error(f"Something went wrong: {e}")
 if page == "Action Items":
     st.header("Action Items")
 
@@ -129,9 +130,10 @@ if page == "Action Items":
             st.write(f"Priority: {item['priority']}")
             st.write(f"Status: {item['status']}")
 
-            if item["status"] == "open":
-                if st.button("Mark as Done", key=f"done_{item['id']}"):
-                    service.complete_item(item["id"])
-                    st.rerun()
-
-            st.divider()
+            if item["status"] == "open" and st.button(
+                "Mark as Done",
+                key=f"done_{item['id']}"
+            ):
+                service.complete_item(item["id"])
+                st.rerun()
+                
