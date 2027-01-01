@@ -121,4 +121,17 @@ if page == "Action Items":
         st.info("No action items found.")
 
     else:
-        st.dataframe(items, width="stretch")
+        for item in items:
+            st.subheader(item["task"])
+
+            st.write(f"Owner: {item['owner'] or 'Not assigned'}")
+            st.write(f"Due date: {item['due_date'] or 'Not specified'}")
+            st.write(f"Priority: {item['priority']}")
+            st.write(f"Status: {item['status']}")
+
+            if item["status"] == "open":
+                if st.button("Mark as Done", key=f"done_{item['id']}"):
+                    service.complete_item(item["id"])
+                    st.rerun()
+
+            st.divider()
