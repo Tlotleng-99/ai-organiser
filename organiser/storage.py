@@ -89,5 +89,18 @@ class Storage:
 
         self.connection.commit()
 
+    def get_all_notes(self):
+        cursor = self.connection.execute(
+            """
+            SELECT * FROM notes
+            ORDER BY id DESC
+            """
+        )
+
+        notes = cursor.fetchall()
+        return [dict(note) for note in notes]
+    def get_all_notes(self):
+        return self.storage.get_all_notes()
+
     def close(self):
         self.connection.close()
