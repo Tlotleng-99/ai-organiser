@@ -3,6 +3,7 @@ import streamlit as st
 from organiser import llm
 from organiser.service import OrganiserService
 from organiser.storage import Storage
+
 st.set_page_config(
     page_title="AI Organiser",
   
