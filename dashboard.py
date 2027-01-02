@@ -137,4 +137,17 @@ if page == "Action Items":
             ):
                 service.complete_item(item["id"])
                 st.rerun()
+
+if page == "Saved Notes":
+    st.header("Saved Notes")
+
+    notes = service.get_all_notes()
+
+    if not notes:
+        st.info("No saved notes found.")
+    else:
+        for note in notes:
+            st.subheader(note["summary"])
+            st.write(f"Category: {note['category']}")
+            st.divider()
                 
