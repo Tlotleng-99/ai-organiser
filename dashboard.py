@@ -149,5 +149,17 @@ if page == "Saved Notes":
         for note in notes:
             st.subheader(note["summary"])
             st.write(f"Category: {note['category']}")
+
+            items = service.get_items_by_note_id(note["id"])
+
+            st.write("**Action Items:**")
+
+            if not items:
+                st.info("No action items found.")
+            else:
+                for item in items:
+                    st.write(f"- {item['task']}")
+                    st.write(f"  Status: {item['status']}")
+
             st.divider()
                 

@@ -51,3 +51,5 @@ class OrganiserService:
     
     def get_all_notes(self):
         return self.storage.get_all_notes()
+    def get_items_by_note_id(self, note_id):
+        return self.storage.get_items_by_note_id(note_id)

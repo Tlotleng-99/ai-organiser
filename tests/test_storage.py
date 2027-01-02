@@ -108,3 +108,21 @@ def test_get_all_notes(storage):
     assert len(notes) == 2
     assert notes[0]["summary"] == "Study Python"
     assert notes[1]["summary"] == "Team meeting"
+
+def test_get_items_by_note_id(storage):
+    note_id = storage.save_note("Team meeting", "Work")
+
+    storage.save_action_item(
+        note_id,
+        "Complete project",
+        None,
+        None,
+        "high",
+        "open"
+    )
+
+    items = storage.get_items_by_note_id(note_id)
+
+    assert len(items) == 1
+    assert items[0]["task"] == "Complete project"
+    assert items[0]["note_id"] == note_id
