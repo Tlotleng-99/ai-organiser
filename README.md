@@ -1,44 +1,60 @@
-
 # AI Project Organiser
 
-An AI-powered project organiser that transforms unstructured notes into meaningful summaries and actionable tasks.
+An AI-powered project organiser that transforms unstructured notes into structured summaries, categories and actionable tasks.
 
-The application uses the Groq API to analyse notes, identify important information, categorise content and extract action items. Notes and tasks are stored in an SQLite database and managed through an interactive Streamlit dashboard.
+The application uses a Large Language Model (LLM) to analyse notes, identify important information and extract action items. It stores notes and tasks in an SQLite database, allowing users to track their progress and manage completed work through an interactive dashboard.
 
-## Project Objectives
+## Live Application
 
-- Convert unstructured notes into organised information.
-- Generate concise AI-powered summaries.
-- Automatically categorise notes.
-- Extract actionable tasks from notes.
-- Identify task priorities, owners and due dates when provided.
-- Store notes and action items in SQLite.
-- Track task progress and completion.
+**Live Demo:** https://ai-organiser-g66n.onrender.com
+
+**GitHub Repository:** https://github.com/Tlotleng-99/ai-organiser
+
+## Project Overview
+
+The AI Project Organiser was developed to help users organise meeting notes, project discussions and everyday tasks.
+
+Instead of manually extracting tasks from lengthy notes, users can submit unstructured text and let the AI organise the information into a structured format.
+
+The application identifies:
+- A short summary of the submitted notes.
+- An appropriate category for the notes.
+- Action items and tasks.
+- Task owners, when explicitly provided.
+- Due dates, when explicitly provided.
+- Task priorities.
+- Task completion status.
+
+The application also provides a dashboard for viewing saved notes, monitoring tasks and tracking progress.
 
 ## Features
 
 ### AI Note Analysis
-- Generate summaries from unstructured notes.
+- Analyse unstructured notes using the Groq API.
+- Generate concise summaries.
 - Automatically categorise notes.
-- Extract action items.
-- Identify task priorities, owners and due dates.
+- Extract actionable tasks from submitted information.
+- Identify task owners and due dates when provided.
+- Assign priorities to extracted tasks.
 
-### Interactive Dashboard
-- Display total, open and completed task counts.
-- Analyse and save new notes.
-- View and filter action items by status.
-- Mark tasks as done.
-- View previously saved notes and their associated action items.
+### Dashboard
+- View total tasks.
+- Monitor open tasks.
+- Monitor completed tasks.
+- Get an overview of project progress.
 
-### Database Management
-- Persistent SQLite storage.
-- Relational mapping between notes and action items.
-- Retrieve saved notes and associated tasks.
+### Action Item Management
+- View extracted action items.
+- Filter tasks by status.
+- View task owners, due dates and priorities.
+- Mark tasks as completed.
+- Track outstanding work.
 
-### Testing and Automation
-- Automated unit tests using Pytest.
-- Code quality checks using Ruff.
-- Continuous integration using GitHub Actions.
+### Saved Notes
+- Store analysed notes in an SQLite database.
+- Retrieve previously saved notes.
+- View summaries and categories.
+- View action items associated with each note.
 
 ## Technologies Used
 
@@ -46,13 +62,40 @@ The application uses the Groq API to analyse notes, identify important informati
 |---|---|
 | Python | Main programming language |
 | Groq API | AI-powered note analysis |
-| Pydantic | Data validation |
-| SQLite | Database storage |
-| Streamlit | Dashboard interface |
+| Pydantic | Data validation and structured AI responses |
+| SQLite | Database and data storage |
+| Streamlit | Interactive web application |
 | Pytest | Automated testing |
-| Ruff | Code quality and linting |
-| Git & GitHub | Version control |
-| GitHub Actions | CI automation |
+| Ruff | Code linting and quality checks |
+| Git | Version control |
+| GitHub | Source code management |
+| GitHub Actions | Continuous Integration (CI) |
+| Render | Cloud deployment |
+
+## Application Architecture
+
+The application follows a modular structure, separating the user interface, AI integration, business logic, data models and database operations.
+
+### Main Components
+
+- **dashboard.py:** Provides the Streamlit dashboard and application interface.
+- **organiser/llm.py:** Handles communication with the Groq API and AI response processing.
+- **organiser/prompts.py:** Contains the system instructions and prompt-building logic.
+- **organiser/models.py:** Defines and validates the application's data models.
+- **organiser/service.py:** Handles business logic and coordinates application operations.
+- **organiser/storage.py:** Manages SQLite database operations.
+- **tests/:** Contains automated tests for the application's main components.
+
+### Application Workflow
+
+1. The user submits unstructured notes through the Streamlit interface.
+2. The application sends the notes to the AI integration.
+3. The Groq API analyses the information and returns structured data.
+4. Pydantic validates the AI response.
+5. The service layer processes the validated information.
+6. The summary, category and action items are stored in SQLite.
+7. The dashboard displays the organised information.
+8. Users can monitor tasks and mark completed items.
 
 ## Project Structure
 
@@ -77,80 +120,83 @@ ai-organiser/
 │   └── test_storage.py
 │
 ├── samples/
-├── .github/
-│   └── workflows/
+├── screenshots/
+│
 ├── dashboard.py
+├── app.py
 ├── requirements.txt
+├── pytest.ini
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-## Architecture Overview
-
-The application follows a layered architecture to separate the user interface, business logic, AI integration and database operations.
-
-- **Presentation Layer:** Streamlit dashboard.
-- **Service Layer:** Coordinates note analysis and task management.
-- **AI Layer:** Groq API integration and prompt management.
-- **Validation Layer:** Pydantic models.
-- **Storage Layer:** SQLite database operations.
-
-### Application Workflow
-
-1. The user submits unstructured notes.
-2. The service sends the notes for AI analysis.
-3. Pydantic validates the generated response.
-4. The summary and action items are stored in SQLite.
-5. The dashboard displays the results.
-6. The user manages and tracks task completion.
-
 ## Installation and Setup
 
-### 1. Clone the repository
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Python 3.10 or newer.
+- Git.
+- A Groq account and API key.
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Tlotleng-99/ai-organiser.git
 ```
 
-### 2. Navigate into the project
+Navigate into the project directory:
 
 ```bash
 cd ai-organiser
 ```
 
-### 3. Create a virtual environment
+### 2. Create a Virtual Environment
 
-```powershell
+```bash
 python -m venv .venv
 ```
 
-### 4. Activate the virtual environment
+Activate the virtual environment.
+
+**Git Bash:**
+
+```bash
+source .venv/Scripts/activate
+```
+
+**Windows PowerShell:**
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 5. Install dependencies
+### 3. Install Dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-## Environment Configuration
+### 4. Configure Environment Variables
 
 Create a `.env` file in the project root directory.
 
+You can use `.env.example` as a reference.
+
+Add the following configuration:
+
 ```env
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=your_groq_model
+GROQ_MODEL=openai/gpt-oss-20b
 ```
 
-Replace the placeholders with your actual Groq API key and supported model name.
+Replace `your_groq_api_key` with your actual Groq API key.
 
-**Important:** Never upload your `.env` file or API key to GitHub.
+**Security:** Never commit your `.env` file or expose your API key in source code. The `.env` file is excluded through `.gitignore`.
 
-## Running the Application
+### 5. Run the Application
 
 Start the Streamlit dashboard:
 
@@ -160,102 +206,119 @@ streamlit run dashboard.py
 
 Open the application in your browser:
 
+```text
 http://localhost:8501
+```
 
-## Running Tests
+## Testing
+
+The application uses Pytest for automated testing.
 
 Run the complete test suite:
 
 ```bash
-python -m pytest -v
+pytest -v
 ```
 
-Run individual test files:
+The test suite covers:
 
-```bash
-python -m pytest tests/test_app.py -v
-python -m pytest tests/test_llm.py -v
-python -m pytest tests/test_models.py -v
-python -m pytest tests/test_prompts.py -v
-python -m pytest tests/test_service.py -v
-python -m pytest tests/test_storage.py -v
-```
+- Application functionality.
+- AI integration.
+- Data model validation.
+- Prompt construction.
+- Business logic.
+- Database operations.
 
-Run a specific test:
+### Code Quality
 
-```bash
-python -m pytest tests/test_storage.py::test_save_note -v
-```
+The project uses Ruff to check code quality and formatting issues.
 
-## Code Quality
-
-Run Ruff to check code quality:
+Run Ruff:
 
 ```bash
 ruff check .
 ```
 
-Automatically fix supported linting errors:
+Automatically fix supported linting issues:
 
 ```bash
 ruff check . --fix
 ```
 
-## Continuous Integration
+## Continuous Integration (CI/CD)
 
-GitHub Actions automatically runs checks when changes are pushed to the repository.
+GitHub Actions is used to automate code quality checks and testing.
 
-The CI pipeline includes:
+The workflow is configured to run checks when changes are pushed to GitHub.
 
-- Python environment setup.
-- Dependency installation.
-- Code compilation.
-- Ruff linting.
-- Automated Pytest execution.
+The pipeline includes:
 
-## Development Workflow
+1. Setting up the Python environment.
+2. Installing project dependencies.
+3. Running Ruff code quality checks.
+4. Running automated tests with Pytest.
 
-The project follows an incremental, test-driven development approach:
+This helps identify issues before changes are merged or deployed.
 
-1. Write tests for new functionality.
-2. Implement the required functionality.
-3. Run automated tests.
-4. Fix errors and improve the implementation.
-5. Commit changes using Git.
-6. Push changes to GitHub.
-7. Verify the GitHub Actions pipeline.
+## Cloud Deployment
+
+The application is deployed using **Render**.
+
+### Deployment Configuration
+
+| Setting | Configuration |
+|---|---|
+| Hosting platform | Render |
+| Runtime | Python 3 |
+| Branch | main |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `streamlit run dashboard.py --server.address 0.0.0.0 --server.port $PORT` |
+| Deployment region | Frankfurt, Germany |
+| Compute | Free instance |
+
+### Environment Variables
+
+The following environment variables are configured securely in Render:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
+```
+
+The application is configured for automatic deployment when new commits are pushed to the connected GitHub repository.
+
+### Deployment Considerations
+
+- The free Render instance can spin down after a period of inactivity.
+- The application may take some time to load after being idle.
+- The free instance does not provide persistent disk storage.
+- SQLite data may be lost when the service restarts or is redeployed.
+
+The current deployment is intended for demonstration and portfolio purposes.
 
 ## Future Improvements
 
-- Deploy the dashboard to the cloud.
-- Add user authentication.
-- Introduce task editing and deletion.
-- Add email reminders for upcoming deadlines.
-- Support additional AI providers.
+Potential future enhancements include:
+
+- User authentication and account management.
+- Persistent cloud database storage.
+- Project creation and organisation.
+- Improved task management and filtering.
+- More advanced AI-powered project insights.
+- Additional dashboard analytics.
+- Better error handling and user feedback.
 
 ## Project Status
 
-Core functionality is complete.
+The application has been developed, tested and deployed.
 
-- [x] AI integration
-- [x] Data validation
-- [x] SQLite storage
-- [x] Streamlit dashboard
-- [x] Action item management
-- [x] Saved notes
-- [x] Automated testing
-- [x] CI automation
-- [ ] Cloud deployment
+Current capabilities include AI-powered note analysis, structured task extraction, SQLite storage, task management, dashboard reporting, automated testing and cloud deployment.
 
 ## Author
 
 **Kuseni Tlotleng**
 
-Software Engineering Student | Aspiring Software & Cloud Developer
+Software Engineering Student | Aspiring Cloud Engineer 
 
-- GitHub: [Tlotleng-99](https://github.com/Tlotleng-99)
-- LinkedIn: [Kuseni Tlotleng](https://www.linkedin.com/in/kuseni-tlotleng-950080318/)
+- GitHub: https://github.com/Tlotleng-99
 
----
-
-*Built as a practical software engineering project to explore artificial intelligence, application development, database management and automated testing.*
