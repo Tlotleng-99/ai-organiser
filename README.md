@@ -1,18 +1,44 @@
-# AI Project Organiser 
+
+# AI Project Organiser
 
 An AI-powered project organiser that transforms unstructured notes into meaningful summaries and actionable tasks.
 
-The application uses artificial intelligence to analyse notes, identify important information, categorise content and extract action items. Extracted tasks are stored in a database so they can be managed and tracked.
+The application uses the Groq API to analyse notes, identify important information, categorise content and extract action items. Notes and tasks are stored in an SQLite database and managed through an interactive Streamlit dashboard.
 
-##  Project Objectives
+## Project Objectives
 
 - Convert unstructured notes into organised information.
 - Generate concise AI-powered summaries.
 - Automatically categorise notes.
 - Extract actionable tasks from notes.
 - Identify task priorities, owners and due dates when provided.
-- Store notes and action items in an SQLite database.
+- Store notes and action items in SQLite.
 - Track task progress and completion.
+
+## Features
+
+### AI Note Analysis
+- Generate summaries from unstructured notes.
+- Automatically categorise notes.
+- Extract action items.
+- Identify task priorities, owners and due dates.
+
+### Interactive Dashboard
+- Display total, open and completed task counts.
+- Analyse and save new notes.
+- View and filter action items by status.
+- Mark tasks as done.
+- View previously saved notes and their associated action items.
+
+### Database Management
+- Persistent SQLite storage.
+- Relational mapping between notes and action items.
+- Retrieve saved notes and associated tasks.
+
+### Testing and Automation
+- Automated unit tests using Pytest.
+- Code quality checks using Ruff.
+- Continuous integration using GitHub Actions.
 
 ## Technologies Used
 
@@ -24,10 +50,11 @@ The application uses artificial intelligence to analyse notes, identify importan
 | SQLite | Database storage |
 | Streamlit | Dashboard interface |
 | Pytest | Automated testing |
+| Ruff | Code quality and linting |
 | Git & GitHub | Version control |
-| GitHub Actions | CI/CD automation |
+| GitHub Actions | CI automation |
 
-##  Project Structure
+## Project Structure
 
 ```text
 ai-organiser/
@@ -50,13 +77,33 @@ ai-organiser/
 │   └── test_storage.py
 │
 ├── samples/
-│
+├── .github/
+│   └── workflows/
 ├── dashboard.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
+
+## Architecture Overview
+
+The application follows a layered architecture to separate the user interface, business logic, AI integration and database operations.
+
+- **Presentation Layer:** Streamlit dashboard.
+- **Service Layer:** Coordinates note analysis and task management.
+- **AI Layer:** Groq API integration and prompt management.
+- **Validation Layer:** Pydantic models.
+- **Storage Layer:** SQLite database operations.
+
+### Application Workflow
+
+1. The user submits unstructured notes.
+2. The service sends the notes for AI analysis.
+3. Pydantic validates the generated response.
+4. The summary and action items are stored in SQLite.
+5. The dashboard displays the results.
+6. The user manages and tracks task completion.
 
 ## Installation and Setup
 
@@ -94,8 +141,6 @@ python -m pip install -r requirements.txt
 
 Create a `.env` file in the project root directory.
 
-Add your Groq API configuration:
-
 ```env
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=your_groq_model
@@ -107,23 +152,17 @@ Replace the placeholders with your actual Groq API key and supported model name.
 
 ## Running the Application
 
-Start the Streamlit dashboard using:
+Start the Streamlit dashboard:
 
 ```bash
 streamlit run dashboard.py
 ```
 
-The application will open in your browser.
+Open the application in your browser:
 
-You can also access it at:
-
-```text
 http://localhost:8501
-```
 
 ## Running Tests
-
-The project uses Pytest for automated testing.
 
 Run the complete test suite:
 
@@ -134,6 +173,7 @@ python -m pytest -v
 Run individual test files:
 
 ```bash
+python -m pytest tests/test_app.py -v
 python -m pytest tests/test_llm.py -v
 python -m pytest tests/test_models.py -v
 python -m pytest tests/test_prompts.py -v
@@ -147,30 +187,75 @@ Run a specific test:
 python -m pytest tests/test_storage.py::test_save_note -v
 ```
 
-##Development Workflow
+## Code Quality
 
-The project follows an incremental development approach:
+Run Ruff to check code quality:
 
-1. Write tests before implementing new functionality.
+```bash
+ruff check .
+```
+
+Automatically fix supported linting errors:
+
+```bash
+ruff check . --fix
+```
+
+## Continuous Integration
+
+GitHub Actions automatically runs checks when changes are pushed to the repository.
+
+The CI pipeline includes:
+
+- Python environment setup.
+- Dependency installation.
+- Code compilation.
+- Ruff linting.
+- Automated Pytest execution.
+
+## Development Workflow
+
+The project follows an incremental, test-driven development approach:
+
+1. Write tests for new functionality.
 2. Implement the required functionality.
-3. Run automated tests using Pytest.
+3. Run automated tests.
 4. Fix errors and improve the implementation.
 5. Commit changes using Git.
 6. Push changes to GitHub.
-7. Use GitHub Actions to automate code checks and testing.
+7. Verify the GitHub Actions pipeline.
 
-#Project Status
+## Future Improvements
 
-The backend includes AI integration, data validation, service logic and SQLite storage.
+- Deploy the dashboard to the cloud.
+- Add user authentication.
+- Introduce task editing and deletion.
+- Add email reminders for upcoming deadlines.
+- Support additional AI providers.
 
-The Streamlit dashboard is currently being developed to provide an interface for analysing notes, viewing summaries and managing action items.
+## Project Status
+
+Core functionality is complete.
+
+- [x] AI integration
+- [x] Data validation
+- [x] SQLite storage
+- [x] Streamlit dashboard
+- [x] Action item management
+- [x] Saved notes
+- [x] Automated testing
+- [x] CI automation
+- [ ] Cloud deployment
+
+## Author
 
 **Kuseni Tlotleng**
 
 Software Engineering Student | Aspiring Software & Cloud Developer
 
-GitHub: [Tlotleng-99](https://github.com/Tlotleng-99)
-LinkedIn: https://www.linkedin.com/in/kuseni-tlotleng-950080318
+- GitHub: [Tlotleng-99](https://github.com/Tlotleng-99)
+- LinkedIn: [Kuseni Tlotleng](https://www.linkedin.com/in/kuseni-tlotleng-950080318/)
+
 ---
 
 *Built as a practical software engineering project to explore artificial intelligence, application development, database management and automated testing.*
