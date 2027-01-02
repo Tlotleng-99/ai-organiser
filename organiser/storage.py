@@ -100,5 +100,18 @@ class Storage:
         notes = cursor.fetchall()
         return [dict(note) for note in notes]
 
+    def get_items_by_note_id(self, note_id):
+        cursor = self.connection.execute(
+            """
+            SELECT * FROM action_items
+            WHERE note_id = ?
+            ORDER BY id
+            """,
+            (note_id,)
+        )
+
+        items = cursor.fetchall()
+        return [dict(item) for item in items]
+
     def close(self):
         self.connection.close()
