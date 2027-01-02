@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from organiser.models import NoteAnalysis
 from organiser.prompts import SYSTEM_PROMPT, build_user_prompt
 
-load_dotenv(override=True)
+load_dotenv(override=False)
 
 
 class LlmError(Exception):
@@ -19,7 +19,9 @@ def _default_client():
     api_key = os.getenv("GROQ_API_KEY")
     model = os.getenv("GROQ_MODEL")
     if not api_key or not model:
-        raise LlmError("GROQ_API_KEY and GROQ_MODEL must be set in your .env file.")
+        raise LlmError(
+    "GROQ_API_KEY and GROQ_MODEL must be configured."
+)
     return Groq(api_key=api_key), model
 
 
